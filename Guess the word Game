@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char words[3][10] = {"apple", "mango", "grape"};
+    char guess[10];
+    int attempts = 3;
+    int i, correct = 0;
+
+    printf("===== GUESS THE WORD GAME =====\n");
+
+    for (i = 0; i < 3 && attempts > 0; i++)
+    {
+        printf("\nGuess the word: ");
+        scanf("%s", guess);
+
+        if (strcmp(words[i], guess) == 0)
+        {
+            printf("Correct!\n");
+            correct++;
+        }
+        else
+        {
+            attempts--;
+            printf("Wrong! Attempts left: %d\n", attempts);
+        }
+    }
+
+    printf("\nGame Over!");
+    printf("\nCorrect guesses: %d\n", correct);
+
+    return 0;
+}
